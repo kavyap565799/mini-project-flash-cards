@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theme Card Generator</title>
+</head>
+<body>
+    
+
+    <div id="container">
+        <h1 id="title">Dynamic Theme Cards</h1>
+    <button id="btn">Generate Card</button>
+    </div>
+
+    <script>
+        "use strict"
+
+        /*
+        -----------------------
+        SELECT ELEMENTS
+        -----------------------
+        */
+
+        let btn = document.getElementById("btn")
+        let container = document.getElementById("container")
+        let title=document.getElementById("title")
+        
+        /* 
+        -----------------------
+        BASIC PAGE STYLE USING setAttribut
+        -----------------------
+        */
+       btn.setAttribute("style","font-size:15px;border:none;background-color:blue; color:white;border-radius:30px;padding: 10px 20px;cursor:pointer")
+        title.setAttribute("style","color:#160BEB;font-family:sans-serif;font-size:60px:text-align:center;text-align:center")
+        document.body.style.fontfamily = "Arial"
+        document.body.style.textAlign = "center"
+        document.body.style.backgroundColor = "white"
+
+        title.style.color ="blue"
+        
+        btn.addEventListener("click",function(){
+            /* 
+            -----------------------
+            CREATE CARD DIV
+            -----------------------
+            */
+            let card = document.createElement("div")
+            card.style.width="200px"
+            card.style.padding ="10px"
+            card.style.margin="10px"
+            card.style.display ="inline-block"
+            card.style.borderRadius="10px"
+            card.style.backgroundColor=getRandomColor()
+            
+            /* 
+            -----------------------
+            CREATE IMAGE
+            -----------------------
+            */
+
+            let img =document.createElement("img")
+
+            img.setAttribute("src","Screenshot 2025-08-08 212959.png")
+            img.setAttribute("alt","Profile")
+
+            img.style.width ="100%"
+            img.style.borderRadius="10px"
+            
+            /* 
+            -----------------------
+            CREATE TEXT
+            -----------------------
+            */
+
+            let text=document.createElement("p")
+            text.textContent = "Profile Image"
+            text.setAttribute("style","font-size:20px;color:white;font-family:Arial;font-weight:700;background-color:black;border-radius:20px;padding:5px;padding-left:2px")
+            /* 
+            -----------------------
+            APPEND ELEMENT
+            -----------------------
+            */
+           card.appendChild(img)
+           card.appendChild(text)
+
+           container.appendChild(card)
+
+           /* 
+            -----------------------
+            ADD EVENT TO CARD
+            -----------------------
+            */
+            card.addEventListener("click",function(){
+                card.style.backgroundColor = getRandomColor()
+            })
+        })
+        
+         /* 
+            -----------------------
+            Random COLOR FUNCTION
+            -----------------------
+            */
+        function getRandomColor(){
+            let chars = "0123456789ABCDEF"
+            let color = "#"
+            
+            for(let i = 0;i<6; i++) 
+            {
+                let randomIndex=Math.floor(Math.random() * 16)
+                color += chars[randomIndex]
+
+            }
+
+            return color
+        }
+             /* 
+            -----------------------
+            Random COLOR FUNCTION
+            -----------------------
+            */
+        
+    </script>
+</body>
+</html>
